@@ -129,3 +129,14 @@ All settings are environment variables:
 
 Compose-only: `OCR_DOMAIN` (your domain, `compose.prod.yaml` only), `OCR_REPLICAS` (default 2),
 `OCR_HTTP_PORT` (default 8080), `TRAEFIK_DASHBOARD_PORT` (default 8081).
+
+## Deploy
+
+- `docker compose up` — local demo, Traefik on port 8080 in front of two OCR containers
+  (`OCR_REPLICAS=4` for more).
+- `docker compose -f compose.yaml -f compose.prod.yaml up -d` — join an existing Traefik with HTTPS on your
+  domain (`OCR_DOMAIN=…`), the set-up used in 2021.
+- `docker compose -f compose.yaml -f compose.gpu.yaml up --build` — PyTorch CUDA image; EasyOCR runs on the GPU.
+
+All settings (default engine, threshold, upload limit, model folder, device …) are environment variables,
+listed under [Settings](#settings).
