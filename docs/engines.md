@@ -123,3 +123,23 @@ Then:
 - RapidOCR usage and default models: <https://rapidai.github.io/RapidOCRDocs/main/install_usage/rapidocr/usage/>.
 - Character counts: `easyocr/character/ch_tra_char.txt` and the `character` metadata of RapidOCR's
   `PP-OCRv6_rec_small.onnx`, checked in the Docker image on 2026-11-04.
+
+## Which engine?
+
+Measured on 8 CC0 street photos (70 lines of sign text) and 24 synthetic signs, 4 CPU cores, the engines'
+default models. **CER** is the character error rate: lower is better.
+
+| Engine | Photos: CER | Photos: lines exactly right | Synthetic: CER | Time per photo |
+|---|---:|---:|---:|---:|
+| **PaddleOCR** (PP-OCRv6 medium) | **15.4 %** (12.4 % with OpenCC) | 39 / 70 | 0.5 % | 1.1 s |
+| **RapidOCR** (PP-OCRv6 small) | 18.4 % (15.7 % with OpenCC) | 37 / 70 | **0.0 %** | **0.35 s** |
+| EasyOCR (CRAFT + CRNN, 2021) | 74.5 % | 8 / 70 | 14.7 % | 4.8 s |
+
+In short: **RapidOCR** is the one to start with: nearly as accurate as PaddleOCR, about three times faster, no model
+download. **PaddleOCR** reads a little more. **EasyOCR**, the 2021 choice, misses most real signs: it finds
+few vertical and stylised signs, and its Traditional Chinese model cannot read the の in 二哥の店. Most of the
+PP-OCR mistakes are Simplified forms of the right character (贺 for 賀, 凉 for 涼), which the optional OpenCC
+conversion fixes.
+
+Details, caveats and how to re-run it: [eval/README.md](../eval/README.md). What each engine is and how to add
+your own: [docs/engines.md](engines.md).
